@@ -11,5 +11,7 @@ COL = WHITE
 COL2 = WHITE
 BGCOL = BLACK
 BGCOL2 = BLUE
+FONT = "sys_bold.bin"
 
 USERNAME = "dankar"
+

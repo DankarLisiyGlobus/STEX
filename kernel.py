@@ -1,8 +1,12 @@
 import os
+import drivers.font_loader
 from drivers.VGA import *
 from drivers.controllers import *
 import reg
 import gc
+
+FONT = drivers.font_loader.load_font(f"fonts/{reg.FONT}")
+
 
 def load_progs():
     files = os.listdir("programs")
@@ -10,6 +14,7 @@ def load_progs():
     for file in files:
         if file.split(".")[1] == "py":
             progs.append(file)
+    progs.sort()
     return progs
 
 x_cur = 0
@@ -43,12 +48,12 @@ def update():
 
 def std_print(text:str, col = reg.COL, bgcol = reg.BGCOL):
     global x_cur, y_cur
-    x_cur, y_cur = print_string(x_cur, y_cur, text, col, bgcol)
+    x_cur, y_cur = print_string(x_cur, y_cur, text, col, bgcol, font = FONT)
 
 def blit_string(text:str, c_x:int, c_y:int, col = reg.COL, bgcol = reg.BGCOL):
     c_x = c_x%80
     c_y = c_y%40
-    print_string(c_x, c_y, text, col, bgcol)
+    print_string(c_x, c_y, text, col, bgcol, font = FONT)
 
 def run_program(name:str):
     global x_cur, y_cur, runned, progs_loaded
@@ -68,6 +73,16 @@ def start_menu_draw():
     fill_screen(reg.BGCOL)
     blit_string(hello_label, 40- (len(hello_label)//2),0)
     draw_rect(0,1*12,640,39*12,reg.COL)
+    for i, prog in enumerate(progs_loaded):
+            line_text = ""
+            if len(prog) > 78:
+                line_text = prog[0:78]
+            else:
+                line_text = prog + " "*(78-len(prog))
+            if i == p_i:
+                blit_string(line_text, 1, i+2,col = reg.COL2, bgcol = reg.BGCOL2)
+            else:
+                blit_string(line_text, 1, i+2)
 
 start_menu_draw()
 
@@ -77,7 +92,7 @@ while True:
     p_i = p_i%len(progs_loaded)
 
     for i, prog in enumerate(progs_loaded):
-        if i in [p_i-1, p_i, p_i+1]:
+        if i in [p_i-1, p_i, p_i+1, 0, len(progs_loaded)-1]:
             line_text = ""
             if len(prog) > 78:
                 line_text = prog[0:78]
