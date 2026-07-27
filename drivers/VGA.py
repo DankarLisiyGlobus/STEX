@@ -12,7 +12,7 @@ WIDTH = 640
 
 TEXSIZE = 64
 TEX_SIZE_BYTES = TEXSIZE*TEXSIZE//2
-TEXCOUNT = 32
+TEXCOUNT = 16
 
 
 screen = pygame.display.set_mode((WIDTH_S, HEIGHT_S))
@@ -140,23 +140,23 @@ def print_string(x_cur:int, y_cur:int, text:str, color = WHITE, bg_color = BLACK
         x_cur += 1
     return x_cur, y_cur
 
-def draw_texture(x:int, y:int, texture:int):
-    if len(tex_buf)-1 < texture:
+def draw_texture(screen_x:int, screen_y:int, texture:int):
+    print(texture, len(tex_buf))
+    if texture > len(tex_buf):
         return False
-    data = tex_buf[texture%TEXCOUNT]
-    for y in range(TEXSIZE):
-        for x in range(TEXSIZE):
-            addr_4bit = y * TEXSIZE + x
-            addr_byte = addr_4bit//2
-            addr_in_byte = addr_4bit%2
-            if addr_in_byte == 0:
-                color = data[addr_byte]>>4
+    data = tex_buf[texture]
+    for ty in range(TEXSIZE):
+        for tx in range(TEXSIZE):
+            addr_4bit = ty * TEXSIZE + tx
+            addr_byte = addr_4bit // 2
+            if addr_4bit % 2 == 0:
+                pixel = data[addr_byte] >> 4
             else:
-                color = data[addr_byte] & 0b00001111
-            alpha_chanel = color & 1
-            color = color >> 1
-            if alpha_chanel == 1:
-                draw_pix(x,y,color)
+                pixel = data[addr_byte] & 0x0F
+            alpha = pixel & 1
+            color = (pixel >> 1) & 0b111
+            if alpha:
+                draw_pix(screen_x + tx, screen_y + ty, color)
     return True
 
 

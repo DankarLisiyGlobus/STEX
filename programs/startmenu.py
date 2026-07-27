@@ -15,6 +15,7 @@ y_cur = 0
 p_i = 0
 runned = False
 progs_loaded = load_progs()
+info_label = f"{reg.SYSTEM} {reg.SYSTEM_VERSION}"
 hello_label = f"Hello, {reg.USERNAME}"
 
 
@@ -24,14 +25,16 @@ def sizefile(path:str):
     if size < 1024:
         line = f"{size} B"
     elif size < 1048576 and size >= 1024:
-        line = f"{round(size/1024, 3)} KB"
+        line = f"{round(size/1024, 2)} KB"
     else:
-        line = f"{round(size/1048576, 3)} MB"
+        line = f"{round(size/1048576, 2)} MB"
     result = line + " "*(80-len(line))
     return result
 
 def start_menu_draw():
+    
     clear(reg.BGCOL)
+    cout(info_label, 40- (len(info_label)//2),0)
     cout(hello_label, 40- (len(hello_label)//2),1)
     draw_rect(0,2*12,640,39*12,reg.COL)
     for i, prog in enumerate(progs_loaded):
@@ -57,10 +60,8 @@ while True:
             p_i -= 1
         else:
             p_i = len(progs_loaded)-1
-        cout("--",0,0)
     elif "C1S" in buts:
         p_i += 1
-        cout("++",0,0)
     elif "C1DOWN" in buts:
         stack.append(progs_loaded[p_i])
         break

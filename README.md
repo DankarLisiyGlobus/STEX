@@ -1,5 +1,5 @@
 # python_STEX_kernel
-Версия 2.1 ALPHA
+Версия 2.2 ALPHA
 
 # STEX
 __STEX__(sequential task execute)\

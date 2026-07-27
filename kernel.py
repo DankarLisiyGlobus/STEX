@@ -70,8 +70,6 @@ def run_program(name:str):
 while True:
     if stack == []:
         stack = ["startmenu.py"]
-    print(stack)
     prog = stack.pop(0)
     run_program(prog)
-    print(stack)
     

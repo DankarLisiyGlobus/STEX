@@ -1,5 +1,5 @@
 print("Hello World!")
-clear(MAGENTA)
+clear(reg.BGCOL)
 load_texture_to_buf("t.bin")
 draw_texture(0,0,0)
 while True:

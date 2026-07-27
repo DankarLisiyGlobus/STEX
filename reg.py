@@ -18,3 +18,7 @@ FONT = "sys_bold.bin"
 #User data
 USERNAME = "dankar"
 
+#SYSTEM DATA
+SYSTEM = "RPOS"
+SYSTEM_VERSION = "2.2 ALPHA"
+
