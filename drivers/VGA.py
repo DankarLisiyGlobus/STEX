@@ -11,12 +11,24 @@ HEIGHT = 480
 WIDTH = 640
 
 
-screen = pygame.display.set_mode((WIDTH_S, HEIGHT_S)) 
+screen = pygame.display.set_mode((WIDTH_S, HEIGHT_S))
+tex_buf = []
 
-text_vram = bytearray(80*40)
+def load_texture_to_bytes():
+    pass
 
+def load_texture_to_buf(texture:bytearray|bytes):
+    if  len(texture) != 128:
+        return False
+    if len(tex_buf) >= 32:
+        return False
+
+    tex_buf.append(texture)
+    
 def is_printable_ascii(value: int) -> bool:
     return 32 <= value <= 126
+
+
 
 def draw_pix(x: int, y: int, col: int):
     screen.set_at((x*2,y*2), colors[col])
@@ -121,6 +133,8 @@ def print_string(x_cur:int, y_cur:int, text:str, color = WHITE, bg_color = BLACK
         x_cur += 1
     return x_cur, y_cur
 
+def draw_texture(x:int, y:int, texture:int):
+    pass
 
 colors = {
     0b001: (255, 0, 0),    # RED

@@ -56,23 +56,28 @@ def blit_string(text:str, c_x:int, c_y:int, col = reg.COL, bgcol = reg.BGCOL):
     print_string(c_x, c_y, text, col, bgcol, font = FONT)
 
 def run_program(name:str):
-    global x_cur, y_cur, runned, progs_loaded
+    global x_cur, y_cur, runned, progs_loaded,p_i
     runned = True
     with open(f"programs/{name}", "r", encoding="utf-8") as f:
         code = f.read()
         f.close()
     x_cur, y_cur = 0, 0  
     fill_screen(reg.BGCOL)
-    print(name)
-    exec(code, {"print":std_print, "cout":blit_string, "get_buttons_pressed":get_buttons, "get_buttons_down":get_buttons_down, "update":update, "setpix":draw_pix, "clear":fill_screen, "draw_rect":draw_rect, "draw_circle":draw_circle, "RED":RED, "BLUE":BLUE, "GREEN":GREEN, "WHITE":WHITE, "BLACK":BLACK, "CYAN":CYAN, "YELLOW":YELLOW, "MAGENTA":MAGENTA})
+    try:
+        exec(code, {"print":std_print, "cout":blit_string, "get_buttons_pressed":get_buttons, "get_buttons_down":get_buttons_down, "update":update, "setpix":draw_pix, "clear":fill_screen, "draw_rect":draw_rect, "draw_circle":draw_circle, "RED":RED, "BLUE":BLUE, "GREEN":GREEN, "WHITE":WHITE, "BLACK":BLACK, "CYAN":CYAN, "YELLOW":YELLOW, "MAGENTA":MAGENTA})
+    except:
+        pass
+    p_i = 0
+
     start_menu_draw()
     progs_loaded = load_progs()
     runned = False
+    
 
 def start_menu_draw():
     fill_screen(reg.BGCOL)
-    blit_string(hello_label, 40- (len(hello_label)//2),0)
-    draw_rect(0,1*12,640,39*12,reg.COL)
+    blit_string(hello_label, 40- (len(hello_label)//2),1)
+    draw_rect(0,2*12,640,39*12,reg.COL)
     for i, prog in enumerate(progs_loaded):
             line_text = ""
             if len(prog) > 78:
@@ -80,9 +85,21 @@ def start_menu_draw():
             else:
                 line_text = prog + " "*(78-len(prog))
             if i == p_i:
-                blit_string(line_text, 1, i+2,col = reg.COL2, bgcol = reg.BGCOL2)
+                blit_string(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
             else:
-                blit_string(line_text, 1, i+2)
+                blit_string(line_text, 1, i+3)
+
+def sizefile(path:str):
+    stat = os.stat(path)
+    size = stat[6]
+    if size < 1024:
+        line = f"{size} B"
+    elif size < 1048576 and size >= 1024:
+        line = f"{round(size/1024, 3)} KB"
+    else:
+        line = f"{round(size/1048576, 3)} MB"
+    result = line + " "*(80-len(line))
+    return result
 
 start_menu_draw()
 
@@ -99,7 +116,8 @@ while True:
             else:
                 line_text = prog + " "*(78-len(prog))
             if i == p_i:
-                blit_string(line_text, 1, i+2,col = reg.COL2, bgcol = reg.BGCOL2)
+                blit_string(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
+                blit_string(sizefile(f"programs/{progs_loaded[i]}"), 0, 39)
             else:
-                blit_string(line_text, 1, i+2)
+                blit_string(line_text, 1, i+3)
     

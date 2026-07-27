@@ -7,11 +7,14 @@ WHITE   = 0b111
 CYAN    = 0b110
 MAGENTA = 0b101
 
+#Theme
+
 COL = WHITE
 COL2 = WHITE
-BGCOL = BLACK
-BGCOL2 = BLUE
+BGCOL = BLUE
+BGCOL2 = CYAN
 FONT = "sys_bold.bin"
 
+#User data
 USERNAME = "dankar"
 
