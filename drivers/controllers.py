@@ -35,21 +35,17 @@ def get_buttons_down():
     global _prev_keys
     buttons_l = []
     
-    # Получаем текущие нажатые клавиши
     keys = pygame.key.get_pressed()
     curr_keys = set()
     for but in buttons:
         if keys[but]:
             curr_keys.add(but)
     
-    # Находим новые нажатия (текущие минус предыдущие)
     new_keys = curr_keys - _prev_keys
     
-    # Формируем результат
+
     for key in new_keys:
         buttons_l.append(buttons[key])
     
-    # Сохраняем для следующего вызова
     _prev_keys = curr_keys
-    
     return buttons_l

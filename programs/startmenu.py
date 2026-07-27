@@ -1,0 +1,83 @@
+import os
+
+def load_progs():
+    files = os.listdir("programs")
+    progs = []
+    for file in files:
+        if file.split(".")[1] == "py":
+            progs.append(file)
+    progs.sort()
+    return progs
+
+
+x_cur = 0
+y_cur = 0
+p_i = 0
+runned = False
+progs_loaded = load_progs()
+hello_label = f"Hello, {reg.USERNAME}"
+
+
+def sizefile(path:str):
+    stat = os.stat(path)
+    size = stat[6]
+    if size < 1024:
+        line = f"{size} B"
+    elif size < 1048576 and size >= 1024:
+        line = f"{round(size/1024, 3)} KB"
+    else:
+        line = f"{round(size/1048576, 3)} MB"
+    result = line + " "*(80-len(line))
+    return result
+
+def start_menu_draw():
+    clear(reg.BGCOL)
+    cout(hello_label, 40- (len(hello_label)//2),1)
+    draw_rect(0,2*12,640,39*12,reg.COL)
+    for i, prog in enumerate(progs_loaded):
+            line_text = ""
+            if len(prog) > 78:
+                line_text = prog[0:78]
+            else:
+                line_text = prog + " "*(78-len(prog))
+            if i == p_i:
+                cout(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
+            else:
+                cout(line_text, 1, i+3)
+
+start_menu_draw()
+
+while True:
+    up, buts = update()
+    if not up:
+        break
+
+    if "C1W" in buts:
+        if p_i > 0:
+            p_i -= 1
+        else:
+            p_i = len(progs_loaded)-1
+        cout("--",0,0)
+    elif "C1S" in buts:
+        p_i += 1
+        cout("++",0,0)
+    elif "C1DOWN" in buts:
+        stack.append(progs_loaded[p_i])
+        break
+    
+
+    p_i = p_i%len(progs_loaded)
+    
+
+    for i, prog in enumerate(progs_loaded):
+        if i in [p_i-1, p_i, p_i+1, 0, len(progs_loaded)-1]:
+            line_text = ""
+            if len(prog) > 78:
+                line_text = prog[0:78]
+            else:
+                line_text = prog + " "*(78-len(prog))
+            if i == p_i:
+                cout(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
+                cout(sizefile(f"programs/{progs_loaded[i]}"), 0, 39)
+            else:
+                cout(line_text, 1, i+3)

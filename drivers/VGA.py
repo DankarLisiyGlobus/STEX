@@ -10,20 +10,27 @@ WIDTH_S = 640*2
 HEIGHT = 480
 WIDTH = 640
 
+TEXSIZE = 64
+TEX_SIZE_BYTES = TEXSIZE*TEXSIZE//2
+TEXCOUNT = 32
+
 
 screen = pygame.display.set_mode((WIDTH_S, HEIGHT_S))
 tex_buf = []
 
-def load_texture_to_bytes():
-    pass
 
-def load_texture_to_buf(texture:bytearray|bytes):
-    if  len(texture) != 128:
+
+def load_texture_to_buf(path:str):
+    with open("textures/"+path, "rb") as f:
+        texture = f.read()
+        f.close()
+    if  len(texture) != TEX_SIZE_BYTES:
         return False
-    if len(tex_buf) >= 32:
+    if len(tex_buf) >= TEXCOUNT:
         return False
 
     tex_buf.append(texture)
+    return len(tex_buf)-1
     
 def is_printable_ascii(value: int) -> bool:
     return 32 <= value <= 126
@@ -134,7 +141,24 @@ def print_string(x_cur:int, y_cur:int, text:str, color = WHITE, bg_color = BLACK
     return x_cur, y_cur
 
 def draw_texture(x:int, y:int, texture:int):
-    pass
+    if len(tex_buf)-1 < texture:
+        return False
+    data = tex_buf[texture%TEXCOUNT]
+    for y in range(TEXSIZE):
+        for x in range(TEXSIZE):
+            addr_4bit = y * TEXSIZE + x
+            addr_byte = addr_4bit//2
+            addr_in_byte = addr_4bit%2
+            if addr_in_byte == 0:
+                color = data[addr_byte]>>4
+            else:
+                color = data[addr_byte] & 0b00001111
+            alpha_chanel = color & 1
+            color = color >> 1
+            if alpha_chanel == 1:
+                draw_pix(x,y,color)
+    return True
+
 
 colors = {
     0b001: (255, 0, 0),    # RED
