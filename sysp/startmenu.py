@@ -6,7 +6,8 @@ def load_progs():
     for file in files:
         if file.split(".")[1] == "py":
             progs.append(file)
-    progs.sort()
+    progs = sorted([f for f in files if f.endswith(".py")], key=lambda x: (x in ["exit.py"], x))
+
     return progs
 
 

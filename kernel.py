@@ -5,6 +5,9 @@ from drivers.controllers import *
 import gc
 import json
 
+
+
+
 def get_reg_dict():
     with open("reg.json", "r") as f:
         reg_dict = json.load(f)
@@ -28,18 +31,20 @@ def write_reg(param:str, type_value:str, value):
         f.close()
 
 def load_CONSTANTS():
-    global COL, COL2, BGCOL, BGCOL2, FONT
+    global COL, COL2, BGCOL, BGCOL2, FONT, SHELL
     COL = read_reg("COL")
     COL2 = read_reg("COL2")
     BGCOL = read_reg("BGCOL")
     BGCOL2 = read_reg("BGCOL2")
     FONT = read_reg("FONT")
+    SHELL = read_reg("SHELL")
 
 COL = read_reg("COL")
 COL2 = read_reg("COL2")
 BGCOL = read_reg("BGCOL")
 BGCOL2 = read_reg("BGCOL2")
 FONT = read_reg("FONT")
+SHELL = read_reg("SHELL")
 
 fonts = {
     "sys":  drivers.font_loader.load_font("fonts/sys.bin"),
@@ -49,14 +54,13 @@ fonts = {
 x_cur = 0
 y_cur = 0
 
-stack = ["startmenu.py"]
-
-
+stack = [SHELL]
+RUN = True
 
 def update():
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            os._exit(0)
+            stop_cycle()
     gc.collect()
     buttons_stack = get_buttons_down()
     if "C1MENU" in buttons_stack:
@@ -87,6 +91,7 @@ def run_program(name:str, args = []):
     else:
         return
     x_cur, y_cur = 0, 0  
+    tex_buf.clear()
     fill_screen(BGCOL)
     try:
         exec(code, { "args":args,
@@ -113,15 +118,19 @@ def run_program(name:str, args = []):
                      "reg":read_reg,
                      "write_reg":write_reg,
                      "stack":stack,
+                     "exit":stop_cycle,
                      })
     except Exception as e:
         run_program("messagebox.py", ["Error!", str(e), 1])
-    
 
-while True:
+def stop_cycle():
+    global RUN
+    RUN = False
+
+while RUN:
     load_CONSTANTS()
     if stack == []:
-        stack = ["startmenu.py"]
+        stack = [SHELL]
     prog = stack.pop(0)
     run_program(prog)
     

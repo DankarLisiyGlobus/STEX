@@ -6,5 +6,7 @@
 "FONT" : "sys_bold",
 "USERNAME" : "dankar",
 "SYSTEM" : "RPOS",
-"SYSTEM_VERSION" : "2.3 ALPHA"}
+"SYSTEM_VERSION" : "2.4 ALPHA",
+"SHELL":"startmenu.py"
+}
 

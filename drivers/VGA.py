@@ -141,8 +141,7 @@ def print_string(x_cur:int, y_cur:int, text:str, color = WHITE, bg_color = BLACK
     return x_cur, y_cur
 
 def draw_texture(screen_x:int, screen_y:int, texture:int):
-    print(texture, len(tex_buf))
-    if texture > len(tex_buf):
+    if texture >= len(tex_buf):
         return False
     data = tex_buf[texture]
     for ty in range(TEXSIZE):
