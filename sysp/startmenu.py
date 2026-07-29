@@ -15,9 +15,14 @@ y_cur = 0
 p_i = 0
 runned = False
 progs_loaded = load_progs()
-info_label = f"{reg.SYSTEM} {reg.SYSTEM_VERSION}"
-hello_label = f"Hello, {reg.USERNAME}"
+info_label = f"{reg("SYSTEM")} {reg("SYSTEM_VERSION")}"
+hello_label = f"Hello, {reg("USERNAME")}"
 
+
+bgcol = reg("BGCOL")
+bgcol2 = reg("BGCOL2")
+col = reg("COL")
+col2 = reg("COL2")
 
 def sizefile(path:str):
     stat = os.stat(path)
@@ -33,10 +38,10 @@ def sizefile(path:str):
 
 def start_menu_draw():
     
-    clear(reg.BGCOL)
+    clear(bgcol)
     cout(info_label, 40- (len(info_label)//2),0)
     cout(hello_label, 40- (len(hello_label)//2),1)
-    draw_rect(0,2*12,640,39*12,reg.COL)
+    draw_rect(0,2*12,640,39*12,col)
     for i, prog in enumerate(progs_loaded):
             line_text = ""
             if len(prog) > 78:
@@ -44,7 +49,7 @@ def start_menu_draw():
             else:
                 line_text = prog + " "*(78-len(prog))
             if i == p_i:
-                cout(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
+                cout(line_text, 1, i+3,col = col2, bgcol = bgcol2)
             else:
                 cout(line_text, 1, i+3)
 
@@ -78,7 +83,7 @@ while True:
             else:
                 line_text = prog + " "*(78-len(prog))
             if i == p_i:
-                cout(line_text, 1, i+3,col = reg.COL2, bgcol = reg.BGCOL2)
+                cout(line_text, 1, i+3,col = col2, bgcol = bgcol2)
                 cout(sizefile(f"programs/{progs_loaded[i]}"), 0, 39)
             else:
                 cout(line_text, 1, i+3)
