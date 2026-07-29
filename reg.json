@@ -1,10 +1,10 @@
 {
 "COL" : 7,
-"COL2" : 7,
+"COL2" : 2,
 "BGCOL" : 4,
-"BGCOL2" : 6,
+"BGCOL2" : 5,
 "FONT" : "sys_bold",
 "USERNAME" : "dankar",
 "SYSTEM" : "RPOS",
-"SYSTEM_VERSION" : "2.22 ALPHA"}
+"SYSTEM_VERSION" : "2.3 ALPHA"}
 
