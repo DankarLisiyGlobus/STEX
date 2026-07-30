@@ -1,12 +1,1 @@
-{
-"COL" : 7,
-"COL2" : 2,
-"BGCOL" : 4,
-"BGCOL2" : 5,
-"FONT" : "sys_bold",
-"USERNAME" : "dankar",
-"SYSTEM" : "RPOS",
-"SYSTEM_VERSION" : "2.4 ALPHA",
-"SHELL":"startmenu.py"
-}
-
+{"COL": 7, "COL2": 2, "BGCOL": 4, "BGCOL2": 5, "FONT": "sys_bold", "USERNAME": "dankar", "SYSTEM": "RPOS", "SYSTEM_VERSION": "2.5 ALPHA", "SHELL": "startmenu.py"}

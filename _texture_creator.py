@@ -26,7 +26,7 @@ for y in range(height):
     for x in range(width):
         r, g, b, a = img.getpixel((x, y))
         r, g, b, a = round(r/255), round(g/255), round(b/255), round(a/255)
-        color = (r << 3) | (g << 2) | (b << 1) | a
+        color = (b << 3) | (g << 2) | (r << 1) | a
         addr_4bit = y * TEXSIZE + x
         addr_byte = addr_4bit//2
         addr_in_byte = addr_4bit%2
