@@ -1,51 +1,55 @@
-import pygame
+from pynput import keyboard
+import threading
 
 buttons = {
-    pygame.K_w:"C1W",
-    pygame.K_a:"C1A",
-    pygame.K_s:"C1S",
-    pygame.K_d:"C1D",
+    'w': "C1W",
+    'a': "C1A",
+    's': "C1S",
+    'd': "C1D",
 
-    pygame.K_TAB:"C1MENU",
-    pygame.K_CAPSLOCK:"C1UP",
-    pygame.K_LSHIFT:"C1DOWN",
-
-    pygame.K_UP:"C2W",
-    pygame.K_LEFT:"C2A",
-    pygame.K_DOWN:"C2S",
-    pygame.K_RIGHT:"C2D",
-
-    pygame.K_NUMLOCK:"C2MENU",
-    pygame.K_RETURN:"C2UP",
-    pygame.K_RSHIFT:"C2DOWN",
+    keyboard.Key.tab:       "C1MENU",
+    keyboard.Key.caps_lock: "C1UP",
+    keyboard.Key.shift_l:   "C1DOWN",
 }
 
-def get_buttons():
-    buttons_l = []
-    keys = pygame.key.get_pressed()
-    for but in buttons:
-        if keys[but]:
-            buttons_l.append(buttons[but])
-    return buttons_l
+_pressed = set()
+_prev = set()
+_lock = threading.Lock()
 
-# Запоминаем прошлый кадр
-_prev_keys = set()
+
+def _to_btn(key):
+    if isinstance(key, keyboard.KeyCode):
+        return buttons.get(key.char.lower()) if key.char else None
+    return buttons.get(key)
+
+
+def _on_press(key):
+    btn = _to_btn(key)
+    if btn:
+        with _lock:
+            _pressed.add(btn)
+
+
+def _on_release(key):
+    btn = _to_btn(key)
+    if btn:
+        with _lock:
+            _pressed.discard(btn)
+
+
+_listener = keyboard.Listener(on_press=_on_press, on_release=_on_release)
+_listener.start()
+_listener.wait()   # ждём готовности, чтобы не потерять первые нажатия
+
+
+def get_buttons_down1():
+    with _lock:
+        return list(_pressed)
+
 
 def get_buttons_down():
-    global _prev_keys
-    buttons_l = []
-    
-    keys = pygame.key.get_pressed()
-    curr_keys = set()
-    for but in buttons:
-        if keys[but]:
-            curr_keys.add(but)
-    
-    new_keys = curr_keys - _prev_keys
-    
-
-    for key in new_keys:
-        buttons_l.append(buttons[key])
-    
-    _prev_keys = curr_keys
-    return buttons_l
+    global _prev
+    with _lock:
+        new = _pressed - _prev
+        _prev = set(_pressed)
+    return list(new)
