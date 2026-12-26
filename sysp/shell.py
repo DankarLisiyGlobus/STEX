@@ -26,13 +26,21 @@ def sizefile(path:str):
         line = f"{round(size/1024, 2)} KB"
     else:
         line = f"{round(size/1048576, 2)} MB"
-    return line[:WIDTH].ljust(WIDTH)
+    return fit_line(line, WIDTH)
+
+def fit_line(text, width):
+    """Обрезает строку до width и добивает справа пробелами."""
+    if len(text) > width:
+        text = text[:width]
+    else:
+        text = text + " " * (width - len(text))
+    return text
 
 def start_menu_draw():
     display.fill(0)
     cout(info_label, 0, 0)
     for i, prog in enumerate(progs_loaded):
-        line_text = prog[:WIDTH].ljust(WIDTH)
+        line_text = fit_line(prog, WIDTH)
         if i == p_i:
             cout(line_text, 1, i+1, invers=True)
         else:
@@ -40,13 +48,12 @@ def start_menu_draw():
 
 def redraw_list():
     for i, prog in enumerate(progs_loaded):
-        line_text = prog[:WIDTH].ljust(WIDTH)
+        line_text = fit_line(prog, WIDTH)
         if i == p_i:
             cout(line_text, 1, i+1, invers=True)
             cout(sizefile(f"programs/{progs_loaded[i]}"), 0, 7)
         else:
             cout(line_text, 1, i+1)
-
 
 start_menu_draw()
 
@@ -55,14 +62,14 @@ while True:
     if not up:
         break
 
-    if "C1W" in buts:
+    if "W" in buts:
         if p_i > 0:
             p_i -= 1
         else:
             p_i = len(progs_loaded) - 1
-    elif "C1S" in buts:
+    elif "S" in buts:
         p_i += 1
-    elif "C1DOWN" in buts:
+    elif "OK" in buts:
         stack.append(progs_loaded[p_i])
         break
 

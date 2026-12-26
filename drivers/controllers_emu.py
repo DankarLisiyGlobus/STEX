@@ -2,14 +2,13 @@ from pynput import keyboard
 import threading
 
 buttons = {
-    'w': "C1W",
-    'a': "C1A",
-    's': "C1S",
-    'd': "C1D",
+    'w': "W",
+    'a': "A",
+    's': "S",
+    'd': "D",
 
-    keyboard.Key.tab:       "C1MENU",
-    keyboard.Key.caps_lock: "C1UP",
-    keyboard.Key.shift_l:   "C1DOWN",
+    keyboard.Key.tab:       "MENU",
+    keyboard.Key.shift_l:   "OK",
 }
 
 _pressed = set()
@@ -42,7 +41,7 @@ _listener.start()
 _listener.wait()   # ждём готовности, чтобы не потерять первые нажатия
 
 
-def get_buttons_down1():
+def get_buttons():
     with _lock:
         return list(_pressed)
 

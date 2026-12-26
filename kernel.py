@@ -1,6 +1,5 @@
 import os
-import drivers.ssd1306emu as graphics
-from drivers.controllers import *
+import time
 import gc
 import sys
 
@@ -12,16 +11,20 @@ stack = [SHELL]
 
 if sys.platform == "rp2":
     from machine import Pin, I2C
+    import drivers.ssd1306 as graphics
+    from drivers.controllers import *
     i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
     print("I2C устройства:", i2c.scan()) 
     display = graphics.SSD1306_I2C(128, 64, i2c)
 else:
+    import drivers.ssd1306emu as graphics
+    from drivers.controllers_emu import *
     display = graphics.SSD1306_I2C(128, 64, None)  # вместо I2C-объекта передаём None
 
 def update():
     gc.collect()
     buttons_stack = get_buttons_down()
-    if "C1MENU" in buttons_stack:
+    if "MENU" in buttons_stack:
         stack.clear()
         return False, buttons_stack
     display.show()
@@ -61,12 +64,14 @@ def run_program(name:str, args = []):
         exec(code, {
             "args": args,
             "cout": blit_string,
-            "get_buttons_pressed": get_buttons_down1,
+            "get_buttons_pressed": get_buttons,
             "get_buttons_down": get_buttons_down,
             "update": update,
             "stack": stack,
             "exit": stop_cycle,
             "display": display,
+            "exit" : shutdown,
+            "get_time" : get_time
         })
     except Exception as e:
         print(f"Error {e} in task {name}")
@@ -74,7 +79,18 @@ def run_program(name:str, args = []):
 def stop_cycle():
     global RUN
     RUN = False
-          
+
+def shutdown():
+    display.fill(0)
+    display.show()
+    sys.exit()
+
+def get_time():
+    if sys.platform == "rp2":
+        return time.ticks_ms()
+    else:
+        return time.time() * 1000
+
 display.fill(0)
 
 while RUN:
