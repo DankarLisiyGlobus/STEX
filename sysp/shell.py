@@ -12,7 +12,6 @@ y_cur = 0
 p_i = 0
 runned = False
 progs_loaded = load_progs()
-progs_loaded = progs_loaded[0:4]
 info_label = "RPOS alpha 3.0"
 WIDTH = 15          # 15 символов + 1 отступ = 16 в строке
 
@@ -39,23 +38,23 @@ def fit_line(text, width):
 def start_menu_draw():
     display.fill(0)
     cout(info_label, 0, 0)
-    for i, prog in enumerate(progs_loaded):
-        line_text = fit_line(prog, WIDTH)
-        if i == p_i:
-            cout(line_text, 1, i+1, invers=True)
-        else:
-            cout(line_text, 1, i+1)
 
 def redraw_list():
-    for i, prog in enumerate(progs_loaded):
+    start_menu_draw()
+    start_i = max(p_i - 2, 0)
+    for i in range(start_i, start_i + 6):
+        if i >= len(progs_loaded):
+            continue
+        prog = progs_loaded[i]
+        scri = i - start_i
         line_text = fit_line(prog, WIDTH)
         if i == p_i:
-            cout(line_text, 1, i+1, invers=True)
+            cout(line_text, 1, scri+1, invers=True)
             cout(sizefile(f"programs/{progs_loaded[i]}"), 0, 7)
         else:
-            cout(line_text, 1, i+1)
+            cout(line_text, 1, scri+1)
 
-start_menu_draw()
+redraw_list()
 
 while True:
     up, buts = update()

@@ -1,4 +1,3 @@
-import os
 import time
 import gc
 import sys
@@ -12,12 +11,14 @@ stack = [SHELL]
 if sys.platform == "rp2":
     from machine import Pin, I2C
     import drivers.ssd1306 as graphics
+    import drivers.audio as audio
     from drivers.controllers import *
     i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
     print("I2C устройства:", i2c.scan()) 
     display = graphics.SSD1306_I2C(128, 64, i2c)
 else:
     import drivers.ssd1306emu as graphics
+    import drivers.audio_emu as audio
     from drivers.controllers_emu import *
     display = graphics.SSD1306_I2C(128, 64, None)  # вместо I2C-объекта передаём None
 
@@ -71,10 +72,12 @@ def run_program(name:str, args = []):
             "exit": stop_cycle,
             "display": display,
             "exit" : shutdown,
-            "get_time" : get_time
+            "get_time" : get_time,
+            "audio" : audio,
         })
     except Exception as e:
         print(f"Error {e} in task {name}")
+        run_program("messagebox.py", ["You are Invalid", str(e)])
 
 def stop_cycle():
     global RUN
@@ -98,4 +101,3 @@ while RUN:
         stack = [SHELL]
     prog = stack.pop(0)
     run_program(prog)
-    
