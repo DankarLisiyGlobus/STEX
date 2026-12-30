@@ -165,7 +165,6 @@ def set_freq(freq):
 def set_note(note):
     set_freq(NOTES.get(note, 0))
 
-
 # В оригинале в конце файла было:
 #     speaker.duty_u16(32767)
 # Оно стартует 500 Гц тон сразу при импорте. В эмуляторе
